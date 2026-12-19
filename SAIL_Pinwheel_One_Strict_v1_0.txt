@@ -1,0 +1,868 @@
+S.A.I.L.  /  FINITE PINWHEEL COVERING  /  PAPER II
+One extra recovery requirement in finite pinwheel covering
+Michael S. Moniz  /  Solo Artificial Intelligence Laboratory
+https://orcid.org/0009-0002-7869-5183
+18 December 2026  /  Preprint v1.0  /  No external peer review
+
+SUMMARY
+
+Suppose one task must wait longer than a full round between visits.
+How many other tasks must ever return early to make room for it?
+
+Every feasible instance has an optimal schedule in which each affected
+task returns early just once. Even if we allow arbitrary schedules,
+the minimum number of early returns equals the minimum number of
+affected tasks. A single schedule in rounds attains both minima.
+
+When the number of visits k is part of the input, deciding whether
+a given number of early returns suffices is strongly NP-complete,
+even with a valid starting schedule and every ordinary task allowed
+to return early. For each fixed k this decision is polynomial.
+
+Under a tight slack condition, a limit on early returns forces every
+word meeting it into rounds. We count these words exactly and prove
+a counting hardness result. Limiting only the number of affected
+tasks forces rounds for two and three visits under the same condition.
+For k>=4 and a limit below the number of ordinary tasks, we
+determine exactly which task counts n allow a feasible schedule
+within the limit that repeats a task in a row. The same instance
+always admits a schedule in rounds within the limit. When the extra
+requirement may vary, these counts are all n>=k+1 except 2k-3 and
+2k-2.
+
+The two objectives agree because the slacks of ordinary tasks can
+be divided into disjoint groups, one for each return of the exceptional
+task. This links the scheduling problem with bin covering [2] and
+machine covering [3]. The results concern exactly one task requiring
+more than n slots between visits. The unrestricted three-visit question
+remains open in this work.
+
+1. A PAIR OF SEVEN-TASK EXAMPLES
+
+We use the finite model of [1, Definition 2]. There are n >= 2 named
+tasks, one per slot, each with exactly k >= 2 visits in a word of length
+kn. For 1 <= f_i <= kn every f_i consecutive slots may contain at most
+one visit to i. Equivalently its consecutive visits are at least f_i
+positions apart. A closer pair would fit in a window of that length,
+shifting the window inward at either boundary. There is no wraparound.
+We use the rounds convention of [5]. A round word contains each task
+once in each of the k consecutive rows of n slots, beginning with
+slot 1. Equal requirements leave tasks distinct.
+
+Exactly one task X has f_X = n+a, where a >= 1. Call the other tasks
+ordinary. Each has f_i <= n and slack g_i = n-f_i. Put h = k-1 >= 1.
+An early return is a gap below n between consecutive visits. It must
+still meet the task's own requirement. Let E count early returns
+and L count distinct tasks having at least one early return. At
+distance d the amount of an early return is n-d. We optimize over
+and count only feasible words.
+
+Take n = 7, k = 3, f_X = 10. Compare the following ordinary requirements.
+
+   case   f_A through f_F      slacks           min E   min L
+    I     4 5 6 6 6 6          3 2 1 1 1 1        3       3
+   II     5 5 5 6 6 6          2 2 2 1 1 1        4       4
+
+Both cases have nine units of total slack. Both admit rounds.
+
+             I                          II
+       X F C B D E A              X F D C E B A
+       F B C X D E A              F C D X E B A
+       F B C A D E X              F C D B E A X
+
+Each of X's two returns needs three units. In case I a single task
+covers one return and two tasks cover the other. In case II every
+return needs at least two contributors. The proof below explains why
+allowing arbitrary words cannot improve the second answer.
+
+2. THE EXTRACTION THEOREM
+
+A group is a set of ordinary tasks of total slack at least a. A cover
+is a collection of h pairwise disjoint groups. Some tasks may be unused.
+Let M be the smallest possible total number of tasks used in a cover.
+
+Theorem 1. Feasibility is equivalent to ha <= n-1 and existence of a
+cover. In a feasible instance,
+
+            min E = min L = M,
+
+where either minimum can be taken over all words or only over rounds.
+A single round word realizes both minima. More strongly, from any
+feasible word one can construct rounds in which each ordinary task
+has all gaps n except possibly one. If its new exceptional gap is
+n-b, the original word had a gap at most n-b for that same task.
+
+Proof. The h gaps of X span at least h(n+a) of the kn-1 available
+steps, giving the bound ha <= n-1.
+
+Extracting groups. Between each consecutive pair of X visits take
+the first n+a-1 intervening slots. The h selected blocks are disjoint.
+The selected blocks need not align with rows. In each of them
+consider all n-slot windows, indexed by local starts
+1 through a. If M_r ordinary tasks are absent from block r, a window
+there has at most n-1-M_r distinct labels. It contains at least 1+M_r
+pairs of consecutive visits to the same label, since a label present
+t times contributes t-1 pairs for t>0. A pair consecutive within a
+window is consecutive in the entire word, since the window contains
+every slot between the two visits.
+
+For a consecutive pair at local positions u<v its window starts form
+
+                [v-n+1,u] intersected with [1,a].
+
+Keep the nonempty intervals, regarding different pairs as different
+objects. Every retained pair records an actual early return by its
+task i. Its interval has length in integer points at most n-(v-u),
+which in turn is at most g_i.
+
+An L'-fold cover of 1,...,a by integer intervals splits into L'
+covers using each interval once. Process intervals by nondecreasing
+left endpoint. Give the next interval [l,r] to a color whose reach R
+is least, initially zero for each color. Update that reach to max(R,r).
+The multiset of reaches consists of the L' largest right endpoints
+seen, padded with zeros if necessary. Indeed an endpoint larger than
+the minimum replaces one copy of that minimum. A smaller endpoint
+changes nothing. Fix a point t and stop after all intervals starting
+at or before t have been processed. At least L' of their right endpoints
+reach t, so every color has an interval containing t. This holds
+independently for each point t.
+
+Use L'=1+M_r in block r. We obtain h + sum_r M_r covers of the starts.
+A task i missing from m_i blocks has at most k visits in the h-m_i
+blocks containing it. Thus it supplies at most k-(h-m_i) = 1+m_i
+consecutive pairs within blocks. Mark just one interval of each
+represented task. Discard every color class containing an unmarked
+interval. At most sum_i m_i = sum_r M_r classes are discarded, even
+when a label repeats within a single class. Markings are global and
+are never reassigned. A class with several unmarked intervals is
+discarded just once. At least h classes survive.
+
+Keep any h surviving classes. Each covers all a starts, and no task
+is used twice across them. Their tasks form the required groups.
+A class need not come from the block with the same index as its new
+group. All targets are equal. The selected tasks came from actual
+early returns, so M <= L <= E in the original word. For each
+surviving class the interval lengths sum to at least a, since their
+union contains every integer start. Each length is at most the early
+amount of its particular occurrence pair.
+
+Constructing rounds. In each group choose integer contributions summing
+to a, bounded by the respective slacks. For the stronger assertion use
+the retained interval lengths as upper bounds. To do this, take
+as much as possible from each upper bound in turn until the total
+reaches a. Delete zero contributors.
+For group r, use its positive contributions as successive increments
+of the marked columns
+
+       u_0 = 1+(r-1)a < u_1 < ... < u_l = 1+ra.
+
+X uses column 1+(t-1)a in row t. Contributor j of group r uses u_j
+through row r and u_(j-1) thereafter. It returns early only at that
+transition. The successive groups share just their joining endpoints.
+In row t the earlier groups fill the marked columns left of X and the
+groups r >= t fill those to its right. Assign the other tasks to fixed
+unmarked columns. This gives permutations meeting every requirement.
+Starting with M tasks gives E=L<=M. The earlier lower bound forces
+equality. For a cover extracted from the original word, every retained
+contribution is bounded by an actual early amount of the same task.
+This proves the stronger assertion too.                              QED
+
+Example of a repeated label. Take n=5, k=3 and requirements
+(X,A,B,C,D)=(7,1,3,3,3). Consider the word
+
+                   X  ABCDAA  X  BCDBCD  X.
+
+The selected blocks here are the six slots on either side of the
+middle X. In ABCDAA the two consecutive pairs of A cover starts 1
+and 2 separately. They belong to the only color. One is unmarked,
+so the entire color is discarded. In BCDBCD the two remaining colors
+are C alone and B together with D. The tasks in these two colors
+suffice. One resulting round word is
+
+                      XBDAC  BDXAC  BDCAX.
+
+Corollary. The same construction never increases a cost that is
+nondecreasing in each coordinate of each ordinary task's list of
+early-return amounts, padded with zeros to length h and sorted in
+decreasing order. It need not preserve the particular transition
+where an early return occurs. Time-dependent penalties are outside
+this assertion.
+
+For fixed positive requirements under the distance convention, the
+maximum feasible k, counting k=1 as feasible since there is no
+repeat, equals
+
+       1 + min(floor((n-1)/a), BC(g,a)),
+
+where BC is the maximum number of disjoint groups reaching a, the
+bin covering objective [2]. For fixed k>=2 the largest allowable
+extra requirement a of X, allowing a=0, equals
+
+       min(floor((n-1)/h), MC(g,h)),
+
+where MC is the largest minimum bin load attainable by assigning the
+slacks to h identical machines [3]. Empty machines are allowed.
+
+3A. WHEN A LIMIT ON EARLY RETURNS FORCES ROUNDS
+
+Order the raw slacks g_1 >= ... >= g_(n-1), retaining task identities.
+Fix 1 <= m <= n-1 with g_m > 0. Assume ha <= n-1 and
+
+                         g_1 + ... + g_m = ha.                    (1)
+
+Use the raw slacks in (1), even when a slack exceeds a. Call a
+feasible word affordable if E <= m. A tie at the cutoff leaves all
+labels with that slack eligible.
+
+Theorem 2. Every affordable word is a round word. It has E=L=m. Exactly
+m ordinary tasks return early, each once and by its full slack. The
+others remain in fixed columns. X moves right by exactly a each time.
+
+Proof. Theorem 1 extracts h groups using at most L tasks. Any fewer
+than m have total slack below ha by (1) and g_m>0. Thus E=L=m, and
+the affected tasks have total slack exactly ha. Each has one event.
+
+Write first(i) and last(i) for the endpoints of i. By inequality (1)
+in the proof of [1, Theorem 22, Section 5.1],
+
+              sum_i (last(i) - first(i)) <= h*n^2.
+
+The first visits occupy n distinct positions and so do the last
+visits. Equality requires the first visits to occupy the first n slots
+and the last visits to occupy the final n slots, since these are the
+unique extremal position sets. There are hn consecutive-visit gaps.
+Compared with a baseline n per gap, X contributes at least ha extra.
+The m events remove at most ha. Every other gap contributes a
+nonnegative excess. Thus equality is forced everywhere. X has all
+gaps n+a, every event uses its full slack, and all other gaps are n.
+
+Subtract (t-1)n from each task's t-th visit position. For X these
+adjusted positions increase. For all other tasks they never increase.
+The first and last adjusted positions are both in [1,n]. Hence every
+intermediate adjusted position also lies there. This proves rounds.   QED
+
+Exact count. Let P_m consist of all ordered h-tuples (G_1,...,G_h)
+of disjoint groups of positive-slack tasks using exactly m tasks,
+each group having total slack exactly a. Counting tasks with equal
+requirements as distinct labels, the number of affordable words is
+
+        (n-ha) (n-1-m)!  sum_{P_m}  product_{r=1}^h |G_r|! .       (2)
+
+Indeed, at each transition the old-to-new column permutation has a
+single nontrivial cycle. Every nontrivial cycle must contain a rightward
+move, and only X can move right. If X moves from x to x+a, the rest
+of the cycle therefore runs strictly downward from x+a to x. Its
+successive drops are the full slacks of that transition's group.
+Specifying their order fixes the columns. Consecutive transitions have
+adjacent column intervals sharing just an endpoint. The construction
+in Theorem 1, translated to any of n-ha starting columns, realizes
+every choice. Across all groups there are exactly m+1 distinct marked
+columns, since each of the m positive drops adds one column to the
+increasing chain. Each row uses all m+1 of them. The n-1-m stationary
+labels therefore occupy a common complement, in arbitrary order.
+Conversely the initial X column fixes the translation, each downward
+move identifies its group, and the decreasing old columns identify
+the internal order of that group. The first row also identifies every
+stationary assignment. This is a bijection, including when slacks tie.
+The empty sum in (2) gives zero if no grouping exists.
+
+The hypotheses matter. For n=k=3, requirements (X,A,B)=(4,1,1), the word
+
+                       X A A   B X A   B B X
+
+is event-optimal with E=2 and fails rounds. Each of the two groups
+must be nonempty. Here the top two slacks total 4, while ha=2.
+Taking m=1 does satisfy (1), but (2) then gives zero since one task
+cannot supply two disjoint nonempty groups.
+
+Even with (1), a budget on L alone need not force rounds. For n=k=4
+and requirements (X,A,B,C)=(5,3,3,3), let m=3. All three slacks
+are one, so their sum is ha=3. Here m=n-1, so every feasible word
+meets the label limit. The word
+
+                    XABC  AXBA  CBXC  ABCX
+
+has L=3 and E=5. The gaps of A, B and C are respectively (3,3,5),
+(4,3,4) and (5,3,3). The second row repeats A and the third repeats
+C. Thus the equality of the two optimal values in Theorem 1 does
+not imply that they have the same minimizing words. Indeed, three
+nonempty groups are necessary here, and the three unit slacks suffice.
+Hence the minimum of each objective is three.
+
+3B. WHAT A LIMIT ON AFFECTED TASKS FORCES
+
+Keep (1), g_m>0 and ha<=n-1. Now impose L<=m, with no bound on E.
+For example, at n=4, k=3, requirements (5,3,3,3) and m=2, the round
+word XABC AXCB ACXB has L=2 and E=3. The word XABC AXBC ABCX has
+L=3. Thus the limit on L excludes some feasible words.
+
+Theorem 2B. Under (1), g_m>0 and ha<=n-1, every feasible word with
+L<=m starts and ends with permutations of the n tasks. All X gaps
+equal n+a. For k=2 or 3, every such word is in rounds.
+
+For fixed h>=3, a>=1 and n, there exist ordinary requirements, a
+budget 1<=m<=n-2 satisfying (1) with g_m>0, and a feasible word
+with L<=m outside rounds if and only if
+
+               max(h+2,ha+1) <= n <= (2h-1)a-1.                  (R)
+
+Throughout this range we can take m=h and every ordinary requirement
+below n. The same instance admits a word outside rounds with L=m<E,
+a round word with E=L=m and a round word with L>m.
+
+Proof. Equality in extraction. Let I be the affected tasks. Theorem 1
+extracts h disjoint groups from I. Thus their combined slack is at
+least ha, whereas the slack of I is at most ha by (1). Since g_m>0,
+we have |I|=m and sum over I of g_i equal to ha.
+
+In each space between consecutive visits of X choose any contiguous
+block of n+a-1 slots. The proof of Theorem 1 uses only the length,
+disjointness and absence of X, so it works for every such choice.
+For each represented task mark one of its shortest nonempty intervals
+over all blocks. Discard classes and select h survivors as before.
+Together they cover at least ha starts counted across classes. Their
+total interval length is at most the total slack of their distinct
+tasks, which is at most ha. Equality uses all of I, since each task
+in I has positive slack. Each selected interval has length g_i.
+
+Only marked intervals survive. The shortest choice therefore implies
+that every nonempty interval of each represented task has length g_i.
+For any pair u<v giving such an interval, in local coordinates,
+
+             v-u = n-g_i,       u <= a,       v >= n.
+
+Indeed, neither the bound n-(v-u) <= g_i nor the intersection with
+[1,a] can have lost any length. At least 1+M_r pairs cover start 1 of
+block r. Each must end at local slot n. At most one consecutive pair
+can end there, so M_r=0. Every ordinary task occurs in each block.
+Each affected task supplies a pair. It therefore uses all h+1 visits
+in the blocks, twice in one block and once in every other block.
+
+The X gaps are exact. Suppose an intervening space contains an extra
+slot. Take the first possible block there and then shift only that
+block one slot to the right. In the original block the pair covering
+start 1 has positions (u,n). If u=1 the shift leaves an affected
+visit outside the blocks. If u>1 the pair (u-1,n-1) still covers
+start 1 but ends too early. Both conclusions contradict the preceding
+argument applied to the shifted selection.
+
+The end rows. X and every unaffected task occur exactly once per row
+by separation and multiplicity. Only the first block can meet the
+first row. A repeated affected task in that row would have both
+visits there in this block. They belong to its first window, so the
+later visit has local position at least n, beyond the first row
+since the block begins after X. This proves the first row is a
+permutation. Reverse time for the last. For k=3 the remaining
+visit counts also fix the middle row.
+
+Why a failure needs two displaced visits. Now take h>=3, a>=1
+and m<=n-2. The span of X gives n>=ha+1. Theorem 1 extracts h
+disjoint nonempty groups from I and |I|=m, so h<=m<=n-2.
+
+Write x for the first column of X. Its column in row r is x+(r-1)a.
+Block r now comprises all n+a-1 slots strictly between visits r and
+r+1 of X. Its first d_r=n-x-(r-1)a slots lie in row r, the rest
+in row r+1. Since x>=1 and x+ha<=n, we have a<=d_r<=n-1.
+
+For each i in I let j(i) denote the unique block containing two of
+its visits. Their local positions u_i and v_i satisfy u_i<=a, v_i>=n
+and v_i-u_i=n-g_i. Thus g_i<=a. The two visits lie on opposite
+sides of the row boundary. X and every unaffected task occur once
+per row, leaving exactly m slots in each row for affected tasks.
+
+For comparison, assign the visits of i to rows as follows. Before
+block j(i) assign its single visit in block r to row r. In block
+j(i) keep both visits in their actual rows. After that block assign
+its single visit in block r to row r+1. This assigns one visit to
+every row for each affected task. No positions are prescribed.
+
+Consider the cut just after row r. The actual and assigned counts of
+affected visits to its left both equal rm. Only block r straddles
+this cut. Its doubled visits agree with their assignments. Thus
+the following two kinds of single visits in block r have equal counts.
+
+   * A task doubled before r appears in row r instead of row r+1.
+   * A task doubled after r appears in row r+1 instead of row r.
+
+These assignments give the visits of each affected task in their
+original order. In rounds its visits lie in rows 1 through k in
+order, so every assignment agrees with the word. Conversely,
+agreement puts each task in every row. Hence a failure gives a block
+r with both kinds of displacement.
+
+Choose one of each, with local positions w and y and doubled blocks
+j and t respectively. Then
+
+                     j < r < t,       w <= d_r < y.
+
+Successive block starts are n+a apart. From the last visit of i in
+one block to its first in the next, the local position can decrease
+by at most a+g_i<=2a, since the distance is at least n-g_i. Start
+at the second visit in j and go forward to r. Start at the first
+visit in t and go backward to r. The two bounds give
+
+               n-2a(r-j) <= w < y <= a+2a(t-r).
+
+It follows that n < a+2a(t-j) <= (2h-1)a. Integrality gives the
+upper bound in (R).
+
+Construction. Assume (R). Set m=h and choose h ordinary tasks
+A, B_2,...,B_(h-1), Z with requirement n-a. Give the other n-h-1
+ordinary tasks requirement n-1 and call them fillers. They too have
+distinct labels. The top h slacks sum to ha, even if a=1. Put
+
+  x=min(a,n-ha),     c_j=x+ja (0<=j<=h),     q=c_h,
+  z=max(q,n-a+1).
+
+Then 1<=x<=a, q<=z<=n and 0<=z-q<=(h-3)a. To see the last bound,
+if x=n-ha then q=n. Otherwise x=a and q=(h+1)a, so
+
+  z-q = max(0,n+1-(h+2)a) <= (h-3)a.
+
+In particular z=q when h=3. The columns c_0,...,c_h are marked.
+
+In row r put X at c_(r-1). Put B_j at c_j through row j and at
+c_(j-1) thereafter. The rest of the construction is as follows.
+
+  Row 1. Put A at c_1, Z at n and fill all remaining columns with
+         the fillers in any fixed order.
+  Row 2. Put A at x and n, omit Z and leave the fillers in place.
+  Row 3. Put Z at 1 and z and omit A. If x>1 move the filler at
+         1 to x. If z<n move the filler at z to n. All other fillers
+         stay put.
+  Rows r=4,...,h. Put A at 1. Place Z at b_r=max(q,z-(r-3)a),
+         with b_3=z. Whenever Z moves, exchange it with the filler
+         at its new column. All other fillers stay put.
+  Row h+1. Put A at 1 and Z at c_(h-1). Keep all fillers in place.
+
+Checking the slots. Empty row ranges contribute nothing. Rows 1
+and 2 use c_0,...,c_(h-1) and column n for the non-fillers.
+In rows 3 through h, X and the B_j fill c_1,...,c_(h-1).
+Thus x is available and all columns at least q lie to their right.
+If x>1 and z<n, the two fillers in row 3 start on opposite sides
+of c_1,...,c_(h-1), so their moves are disjoint.
+The same reasoning applies if just one or neither moves. From row 3
+through h, aside from the single right-hand Z, the entire interval
+[q,n] contains fillers. Each leftward move of Z therefore has a
+filler to exchange with. At row h it has reached q. In the final row
+X and Z exchange c_(h-1) and q, while A occupies 1, including when
+row h was row 3. This proves disjointness and all row lengths.
+
+Each named task has h+1 visits. X has every gap n+a, each B_j drops
+by a once, and fillers never move left. A has successive gaps n-a,
+n-x, n+1 and then h-3 copies of n. For Z the first gap is n+1,
+the within-row distance is z-1>=n-a, the next h-3 drops are between
+0 and a, and the final drop is a. All requirements hold. The only
+failed rows are 2 and 3. In particular L=h=m and
+
+               E=h+2+ceil((z-q)/a).
+
+Two round words. To obtain E=L=h, place Z at q in row 1, exchanging
+it with the filler there if q<n. Then exchange X with the next
+marked task at every transition.
+
+For a round word with L>m, start with the original first row. Move
+X along c_0,...,c_h, keeping the ordinary order. For a=1 only,
+increase the last X column by one. This fits since x=1 in that
+case and n>=h+2. Each ordinary task passed by X moves left once
+by one. Thus E=L=ha for a>=2 and E=L=h+1 for a=1. This proves
+both directions of (R).                                             QED
+
+Corollary. For k>=4 allow a>=1 to vary. With the same existential
+choice of ordinary requirements, budget m<=n-2 and feasible word
+as in (R), failure of rounds is possible exactly for
+
+                   n >= k+1 except 2k-3 and 2k-2.                (S)
+
+For k=2 or 3 no such failure is possible. For k=4 the minimum is
+seven tasks. For every k>=5 the minimum is k+1.
+
+Proof. At a=1, (R) gives [h+2,2h-2], empty when h=3. For a>=2
+the intervals start at ha+1. Consecutive intervals meet or are
+adjacent because (2h-1)a>=h(a+1)+1 for h>=3 and a>=2. They cover
+all integers from 2h+1 onward. The only missing integers among
+n>=h+2 are 2h-1 and 2h. Substituting h=k-1 proves (S).             QED
+
+   Visits       Task counts admitting some failure
+     4          7 onward
+     5          6, then 9 onward
+     6          7 and 8, then 11 onward
+     7          8 through 10, then 13 onward
+
+Example. For h=3, a=2 and n=7, write B for B_2 and C for Z. In
+the order X,A,...,F the requirements are (9,5,5,5,6,6,6).
+Here m=3. The construction and the two round words give
+
+          XDAEBFC ADXEBFA CDBEXFC ADBECFX     E=5   L=3
+          XDAEBFC ADXEBFC ADBEXFC ADBECFX     E=3   L=3
+          XDAEBFC DAXEBFC DAEBXFC DAEBFCX     E=6   L=6.
+
+In the first word, row 2 repeats A and row 3 repeats C. All three
+words start with the same permutation. The last exceeds the limit
+on affected tasks. Conditions (R) and (S) classify when some choice
+of data permits failure. They do not say that every slack list
+or every budget at those sizes permits it.
+
+Theorem 2B asks whether a given word must already be in rounds.
+Theorem 1 always provides a round alternative in this one-strict
+setting. The unrestricted question with three visits and several
+strict tasks is outside these results.
+
+4. A VALID STARTING SCHEDULE DOES NOT REMOVE THE HARDNESS
+
+Theorem 3. With variable k, deciding whether E<=m is possible is
+strongly NP-complete even when all the following restrictions hold.
+
+   * Exactly one requirement exceeds n, and it meets the span bound
+     with equality.
+   * Every other requirement is below n. All requirements are distinct
+     except for repeated copies of n-1.
+   * A valid round schedule is supplied with the input.
+   * m = 3(k-1).
+
+The decision result also holds for L<=m and for a restriction to
+round words. Counting the labeled words with E<=m is #P-complete
+under polynomial-time metric reductions, both with and without rounds.
+
+Proof. We use the strong, solution-preserving reduction from 3SAT
+to numerical three-dimensional matching with distinct integers in
+[4, Problem 2 and the proof of Theorem 3, steps 1-3]. Its solutions
+are unordered partitions into triples with one element of each type.
+A matching is identified by its set of triples. The cited chain
+preserves the number of assignments and has polynomially bounded
+integers. We give the translation to bounded sizes explicitly.
+
+Write h for the size of each type and t for the target. We can use
+positive integral t, as in the reduction. Following [4, step 4 of the
+proof of Theorem 3], encode the three types by 8u+1, 8v+2 and 8w-3
+respectively. Put T=8t and call the resulting 3h distinct positive
+sizes x_i. Their sum is hT. Of the triples of residues from 1,2,-3
+with repetitions allowed, only one of each has sum zero modulo 8.
+Consequently a triple sums to T exactly when the corresponding
+three elements form a source triple. The partition count is unchanged.
+
+The congruences alone do not impose the strict size bounds of
+[4, Definition 1]. For example, in the construction with t=19q^6
+the first type has sizes 8(2q^6+iq-ell)+1 < T/4 for q>=2 and
+1<=i,ell<=q/2, writing ell for the cited local index.
+We enforce both strict bounds by a uniform shift. Define
+
+             C = 1+T+2 max_i x_i,    b_i=x_i+C,    B=T+3C.
+
+Then 4b_i-B=4x_i+C-T>0 and B-2b_i=T+C-2x_i>0. All b_i are
+distinct, at least two, and sum to hB. Each triple gains exactly
+3C, so this transformation preserves precisely the valid triples.
+Conversely the bounds B/4 < b_i < B/2 force every group of sum B
+to have exactly three members. The shift preserves polynomial size
+on unary inputs. Write Z for the number of unordered partitions of
+these distinct sizes into unordered triples of sum B.
+
+Choose the parameters
+
+         k = h+1,    a = B,    n = hB+1,    m = 3h.
+         f_X = n+B.
+         Give the 3h item tasks requirements n-b_i.
+         Give the remaining hB-3h tasks requirement n-1.
+
+All hB ordinary tasks can supply one unit. A valid starting schedule
+is obtained by taking h successive groups of B ordinary labels in input
+order, each contribution one. Theorem 1 constructs it directly.
+The largest 3h slacks are precisely the items and total hB, so (1)
+holds. A word with E<=3h therefore divides exactly those items into h
+groups of sum B. The strict size bounds force three items per group.
+Conversely any such partition produces a word within budget. Theorem 1
+equates both decision objectives and permits rounds.
+
+Formula (2) gives exactly
+
+                     Z * h! * 6^h * (hB-3h)!                     (3)
+
+affordable words. The factor h! orders the triples, 6^h orders their
+members, and the final factorial orders the stationary tasks. All
+affordable words are rounds. The supplied schedule is fixed and
+contributes no multiplicity. One call for the number of words followed
+by exact division recovers Z. The factor has polynomial bit length.
+The division gives a polynomial-time metric reduction.
+
+The construction, including the supplied word, is polynomial on unary
+inputs. For membership, feasibility forces k<=n by the span bound.
+A labeled word has a polynomial-length fixed-width encoding and can
+be checked in polynomial time. Reject invalid encodings. This gives
+the NP and #P upper bounds with one encoding per counted word.        QED
+
+Unbudgeted feasibility. Replace the filler requirements n-1 by n and
+omit the supplied word. Only the item tasks can contribute. The same
+reduction and Theorem 1 give strong NP-completeness for plain
+feasibility with one strict task. Here the ordinary tasks with
+requirements below n have pairwise distinct requirements. Formula
+(3) concerns the event budget. We make no claim that it counts all
+feasible words without that budget.
+
+General two-visit hardness is [1, Theorem 10]. Our reduction uses
+variable k and allows repeated filler requirements. It leaves the
+two-visit simple-set question [1, Conjecture 24] open. When k is fixed
+in the one-strict family, reject a failed span bound first. Then
+a<=n-1 and loads capped at a in h bins give at most (a+1)^h states.
+For a budget m, take up to the m largest capped slacks. Replacing an
+item by a larger one preserves a cover. Assign each chosen item to a
+bin in turn, considering all possible bins and capping each load at a.
+Unused items can be assigned arbitrarily. Reaching (a,...,a) decides
+both budgets in polynomial time for fixed k.
+
+5. WHEN A SINGLE SUM SUFFICES
+
+Assume ha <= n-1. Put c_i=min(g_i,a), s=number of positive slacks
+and D=max(0,ha-s). The following test concerns plain feasibility.
+
+Theorem 4. If s >= h ceil(a/2), feasibility is equivalent to
+
+                              sum c_i >= ha.                       (4)
+
+For every odd a>=3 and h>=2 the threshold on s is sharp.
+
+Proof. Necessity follows from Theorem 1. When s>=ha one can use
+ha unit contributions. Otherwise D>0 and (4) allows a choice of
+integers b_i between 0 and c_i-1 for positive-slack tasks, with sum D.
+
+Pack the items of size 1+b_i with b_i>0 in decreasing order of size
+into bins of capacity a. Open a new bin only when the current item
+does not fit in the current bin. If this happens at size 1+b and
+the current bin has r items with total increment R, then R>=rb.
+Consequently r+b <= rb+1 <= R+1 and
+
+                    a < R+r+1+b <= 2R+2.
+
+Thus every bin closed by a failure has R>=floor(a/2). Since
+D <= h floor(a/2), there cannot be h such closed bins and another
+positive increment left to pack. At most h bins are used. Fill their
+holes, including any empty bins, with the remaining unit contributions.
+The total size is s+D=ha, giving the desired groups.
+
+For sharpness take a=2b+1 with b>=1, n=ha+1, and give hb+1 ordinary
+tasks slack 2 and h-2 tasks slack 1. Give all others slack zero.
+Then s=h(b+1)-1 and (4) is tight. Each group of odd sum a needs
+a unit item, and there are only h-2. The total is exactly ha,
+so a cover cannot discard slack or overfill any group. Thus there
+is no cover.                                                         QED
+
+6. AN EXACT ALGORITHM
+
+The optimization in Theorem 1 can be solved in time and space
+
+                     exp(O(sqrt(ha))) times poly(input size).
+
+The dependence on ha is at most exp(O(sqrt(n))) after checking the
+span bound. For feasibility alone it can be reduced to exp(O(sqrt(D)))
+times a polynomial. The elementary arguments follow.
+
+Sort the positive c_i decreasingly. A minimum cover can be sought
+in prefixes by exchanging selected tasks for larger ones. Stop adding
+items when their total reaches (h-1)(2a-1)+a or the list ends.
+At that threshold, accumulating items until each group reaches a must
+produce h groups, since a completed group uses at most 2a-1. In either
+case the retained sum S is at most (h-1)(2a-1)+2a-1=h(2a-1),
+strictly less than 2ha. The last item can overshoot the threshold by
+at most a-1.
+
+For each submultiset keep the lexicographically largest attainable
+pair (number of completed groups, current unfinished load). Append
+one item, closing a group and resetting the load to zero if the new
+load reaches a. This update preserves lexicographic order weakly.
+Even a state one group behind can only catch up by resetting to zero.
+Thus it suffices to try each possible last item after the best state
+of the smaller multiset. Initialize the empty state at (0,0).
+Any cover can be ordered group by group. Each group yields at least
+one completion regardless of the incoming load. Conversely, each
+completion is a disjoint group.
+The first prefix reaching h gives the minimum M. Parent pointers
+give a schedule.
+
+If weight j has multiplicity m_j the number of states is product
+(m_j+1). For lambda>0, bounding each corresponding geometric sum gives
+
+   product (m_j+1) <= exp(lambda S) product_{j>=1}(1-exp(-lambda j))^(-1).
+
+The logarithm of the infinite product is
+sum_{r>=1} 1/[r(exp(lambda r)-1)] <= 2/lambda, using exp(x)-1>=x
+and sum 1/r^2 <= 2. Choosing lambda=1/sqrt(S) proves the claim
+when S>0. For S=0 feasibility fails.
+
+For plain feasibility, Theorem 4 deals with s>=h ceil(a/2). In the
+remaining cases D>h floor(a/2), giving ha<3D when a>=2. If a=1,
+(4) decides feasibility directly. This proves the second time bound.
+The improved dependence on D is not asserted for minimum cost.
+
+7. REPRODUCTION AND SCOPE
+
+Run with standard Python 3.10 or newer, assertions enabled.
+
+    python3 -I pinwheel.py
+
+For each n from 2 to 7, every h,a>=1 with ha<=n-1 and every sorted
+list of n-1 ordinary requirements from 1 through n was included. The
+multiset algorithm and a separate bin-load algorithm agreed on all
+16,136 cases. The program constructed and checked schedules in the 14,847
+feasible cases. This comparison alone tests two group algorithms.
+
+A separate recursive search counts labeled words without imposing
+rounds or using the extraction theorem. Identical residual task states
+are merged with multiplicity retained. For n=2 through 5 it checked
+every one of 680 profiles. Of these, 573 were feasible and 107 were
+infeasible. Both minima agreed with the group algorithm throughout.
+Among 277 profiles satisfying (1) with g_m>0, the count was positive
+in 139 and zero in 138. All 2,191 affordable words were rounds, and
+the counts agreed with (2) case by case.
+
+The separate seven-task controls in Section 1 have 96 and 864
+event-minimizing words, respectively. The three-task control after
+(2) has ten event-minimizing words, eight in rounds. This three-task
+case is included in the 680 profiles. The seven-task examples are extra.
+
+One larger control uses n=13, h=2, a=6, six labeled tasks of slack 2
+and six of slack 1. Give the schedule a budget of six events. The
+endpoint sum bound alone forces each event to save two units, with
+all other ordinary gaps equal to 13. The checker enumerates exact
+covers of the remaining slots by labeled visit triples under that
+restriction. It allows a label to incur two events and imposes no
+rounds. The result is 518,400 words, agreeing with ten unordered
+splits of six labeled tasks into triples times 2! * 6^2 * 6!.
+This tests the counting factor with repeated task sizes. It uses
+the endpoint bound and is separate from the unrestricted census.
+
+A direct check of the stronger assertion in Theorem 1 enumerates
+all labeled words with k copies per task satisfying the X separation
+for 2<=n<=4, 2<=k<=n, together with n=5, k=2. It uses every a>=1
+meeting the span bound. For each word, interval extraction constructs
+a round word. Each ordinary task has at most one early return and its
+amount is bounded by that task's original largest early amount (zero
+if none). The output preserves every ordinary requirement that the
+input word could have met. This covers 92,715 word and parameter
+combinations across 13 triples (n,k,a).
+The repeated-label example in Section 2 is a separate test at n=5,
+k=3. The checker also verifies both examples following (2).
+
+For (R) the checker tests h=3 through 20, a=1 through 12 and every
+integer n in the indicated range. For 14,508 instances it builds
+the three words and checks multiplicities, gaps, both costs and the
+exact failed rows. These 43,524 words include 303 with n<=18, also
+checked by counting visits in every requirement-length window. The
+three printed words match the construction. For h=3 through 50 and
+h+2<=n<=10h the union over a in (R) agrees with (S).
+
+An additional search sets the slack of each unaffected task to zero.
+This preserves any particular word with L<=m, since those tasks
+already have gaps at least n. The remaining slacks then sum to ha by
+Section 3B. Conversely a profile of total slack ha satisfies (1)
+with m equal to its number of positive entries, and necessarily L<=m.
+For n=2 through 6 we enumerate all such sorted profiles satisfying
+the span bound. We search by multiplicities and requirements alone,
+identifying words up to relabeling tasks with equal requirements by
+their order of first appearance. The structural assertions are tested
+only on completed words.
+
+Across 83 parameter profiles there are 16,669 representative words,
+of which 11,732 fail rounds. The only profile with a zero slack and
+a failure has n=6, h=4, a=1 and slacks (0,1,1,1,1), with 128 failures
+among 640 words. At n=7, h=3, a=2 the separate profile (0,0,0,2,2,2)
+has 16 failures among 32 words. These counts use the modified
+requirements and symmetry convention just described. They are
+separate from the labeled counts in (2). Thus among n<=6 the only
+triple admitting a failure with m<=n-2 is (n,h,a)=(6,4,1).
+
+Testing the full range. We now require at least one zero slack,
+equivalently m<=n-2 in the normalized profiles. A direct search
+places tasks in slot order, retaining waiting times, visits left,
+row membership and whether a row has already failed. It does not
+assume the block structure or use (R) to prune the search.
+
+The search covers n=3 through 8, 1<=h<=n-2, ha<=n-1, plus four
+triples (n,h,a) given by (9,3,2), (10,3,2), (9,4,2) and (9,4,1).
+Among 276 profiles at 54 triples, 16 profiles at eight triples
+admit a failure. Existence agrees with (R) for h>=3. No failures
+occur for h=1 or 2.
+
+Optional larger checks. With python-sat installed, the checker also
+accepts the argument sat. This test uses the structural facts proved
+in Section 3B before the upper bound, including the exact gaps of X
+and the two positions of a repeated label in a block. It never
+assumes (R). The full intervals cover every start in each block and
+their total length is ha, so each start is covered exactly once.
+Equal-slack affected tasks can be named by the order of their pairs.
+Unchanged or right-moving columns of unaffected tasks remain so
+when sorted by rank in each row.
+
+The resulting Boolean formula asks for a feasible word with some
+visit on the wrong side of its assigned row boundary. The checker
+reconstructs each witness and checks it against the original slot
+rules for that normalized profile. This conditional test agrees
+with the direct search on each of the 276 profiles. Four additional
+cases with a=3 illustrate the boundary.
+
+The table counts profiles. Each positive answer is checked directly
+from its schedule. The exact totals also depend on the solver's
+negative answers, which have no independently checked certificates.
+For the two zero counts, (R) alone proves that every feasible
+schedule within the limit is in rounds.
+
+   n     h    a     Tested      Admitting a failure
+  14     3    3       30                 3
+  15     3    3       30                 0
+  15     4    3       77                14
+  21     4    3       77                 0
+
+For q=2,4,6,8 the checker tests the complete index ranges in the
+numerical encoding. Across 20,442 triples, the same 100 match the
+target before and after the shift. This finite check illustrates the
+algebraic equivalence and makes no complexity claim by itself.
+
+This preprint presents mathematical proofs with finite checks. No
+result in this paper has been formally verified in Lean. No claim
+of publication priority is made.
+
+CONTRIBUTIONS AND REVIEW STATUS
+
+Michael S. Moniz directed the research. Astra (ChatGPT) developed
+the proofs, manuscript and checker. Claude (Opus 5.5) posed the
+question about a limit on affected tasks, identified the pattern
+for a=1 by finite search and wrote separate verification programs.
+Claude checked the structural argument, the range proof and the
+construction, then examined the merged text and the optional Boolean
+checker. These were AI-assisted reviews. The preprint has not
+undergone external peer review.
+
+REFERENCES
+
+[1] Sotiris Kanellopoulos. Finite Pinwheel Covering. ISAAC 2026.
+    LIPIcs 399, 45:1-45:16.
+    https://doi.org/10.4230/LIPIcs.ISAAC.2026.45
+
+[2] S. F. Assmann, D. S. Johnson, D. J. Kleitman and J. Y. T. Leung.
+    On a dual version of the one-dimensional bin packing problem.
+    Journal of Algorithms 5(4), 502-525, 1984.
+    https://doi.org/10.1016/0196-6774(84)90004-X
+
+[3] B. L. Deuermeyer, D. K. Friesen and M. A. Langston.
+    Scheduling to Maximize the Minimum Processor Finish Time in a
+    Multiprocessor System. SIAM J. Algebraic Discrete Methods 3(2),
+    190-196, 1982.
+    https://doi.org/10.1137/0603019
+
+[4] MIT Hardness Group, E. D. Demaine, H. Hall and J. Li.
+    Tetris with Few Piece Types. FUN 2024. LIPIcs 291, 24:1-24:18.
+    https://doi.org/10.4230/LIPIcs.FUN.2024.24
+
+[5] Michael S. Moniz. When finite pinwheel schedules cannot be split
+    into rounds. Version 1.0, Zenodo, 2026.
+    https://doi.org/10.5281/zenodo.25315527
+
+REUSE AND REPRODUCTION
+
+Copyright 2026 Michael S. Moniz.
+Paper, source text, figures and documentation    CC BY-NC-SA 4.0
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+Python code                                      Apache 2.0
+https://www.apache.org/licenses/LICENSE-2.0
+
+The companion archive includes the executable checker, the optional
+solver test and reference outputs. For a worked example see the three
+schedules in Section 3B and the visual guide on page 18 of the PDF.

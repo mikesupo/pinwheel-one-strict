@@ -1,0 +1,14 @@
+One extra recovery requirement in finite pinwheel covering
+Michael S. Moniz   /   Solo Artificial Intelligence Laboratory
+
+Copyright © 2026 Michael S. Moniz
+
+The paper, figures, plain text, Typst manuscript and documentation
+are licensed under the Creative Commons Attribution-NonCommercial-
+ShareAlike 4.0 International License (CC BY-NC-SA 4.0).
+
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+
+The Python code is licensed under the Apache License, Version 2.0.
+See LICENSE-CODE.txt. Third-party materials retain their own licenses.

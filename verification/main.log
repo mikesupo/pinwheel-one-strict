@@ -1,0 +1,30 @@
+Named controls passed, including repeated labels and the two budgets.
+All three printed schedules match the construction.
+Exhaustive range comparison {'triples': 54, 'profiles': 276, 'failing_profiles': 16, 'positive_triples': 8}
+Direct construction tests {'instances': 14508, 'words': 43524, 'window_words': 303, 'lower': 215, 'upper': 215}
+n,h,a 6 4 1 [(7, 4, (2, 3)), (4, 4, ()), (5, 5, ())] XABCED AXBCEA DBXCED ABCXDE ABCDXE
+n,h,a 9 4 2 [(6, 4, (2, 3)), (4, 4, ()), (8, 8, ())] XEAFBGCHD AEXFBGCHA DEBFXGCHD AEBFCGXHD AEBFCGDHX
+n,h,a 9 3 2 [(5, 3, (2, 3)), (3, 3, ()), (6, 6, ())] DXEAFBGHC DAEXFBGHA CDEBFXGCH ADEBFCGXH
+n,h,a 10 3 3 [(5, 3, (2, 3)), (3, 3, ()), (9, 9, ())] XDEAFGBHIC ADEXFGBHIA CDEBFGXHIC ADEBFGCHIX
+n,h,a 13 4 2 [(7, 4, (2, 3)), (4, 4, ()), (8, 8, ())] EXFAGBHCIJKLD EAFXGBHCIJKLA DEFBGXHCIJKDL AEFBGCHXIDKJL AEFBGCHDIXKJL
+n,h,a 21 6 2 [(11, 6, (2, 3)), (6, 6, ()), (12, 12, ())] GXHAIBJCKDLEMNOPQRSTF GAHXIBJCKDLEMNOPQRSTA FGHBIXJCKDLEMNOPQRSFT AGHBICJXKDLEMNOPQFSRT AGHBICJDKXLEMNOFQPSRT AGHBICJDKELXMFONQPSRT AGHBICJDKELFMXONQPSRT
+Range checks PASS
+Effective slack test 2 {'profiles': 1, 'words': 1}
+Effective slack test 3 {'profiles': 5, 'words': 5}
+Effective slack test 4 {'profiles': 11, 'words': 23, 'outside': 4}
+Effective slack test 5 {'profiles': 26, 'words': 211, 'outside': 80}
+Effective slack test 6 {'profiles': 40, 'words': 16429, 'outside': 11648}
+Effective slack totals {'profiles': 83, 'words': 16669, 'outside': 11732}
+Non-round profiles with a zero effective slack [(6, 4, 1, (0, 1, 1, 1, 1), 640, 128)]
+Seven-task effective profile {'words': 32, 'outside': 16}
+Direct extraction {'cases': 13, 'words': 92715, 'contained': 1158}
+Triple checks 20442 matching 100
+13 tasks, endpoint bound plus exact cover: 518400
+Seven-task examples and two boundary controls passed.
+Group algorithms and constructed words {'no': 1289, 'yes': 14847}
+Unrestricted n = 2 {'no': 1, 'yes': 1, 'positive': 1, 'words': 1}
+Unrestricted n = 3 {'no': 6, 'yes': 12, 'positive': 7, 'words': 14, 'zero': 3}
+Unrestricted n = 4 {'no': 21, 'yes': 79, 'positive': 27, 'words': 156, 'zero': 18}
+Unrestricted n = 5 {'no': 79, 'yes': 481, 'positive': 104, 'words': 2020, 'zero': 117}
+Unrestricted totals {'no': 107, 'yes': 573, 'positive': 139, 'words': 2191, 'zero': 138}
+PASS

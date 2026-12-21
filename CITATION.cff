@@ -1,16 +1,14 @@
 cff-version: 1.2.0
-message: "Please cite the accompanying preprint by Michael S. Moniz."
+message: "Please cite the version 1.1 preprint for these results."
 type: software
-title: "One extra recovery requirement in finite pinwheel covering — solver and checks"
+title: "One extra recovery requirement in finite pinwheel covering — solver, checks and Lean proofs"
 authors:
   - family-names: Moniz
     given-names: Michael S.
     orcid: "https://orcid.org/0009-0002-7869-5183"
     affiliation: "Solo Artificial Intelligence Laboratory (S.A.I.L.)"
-version: "1.0"
+version: "1.1"
 license: Apache-2.0
-date-released: "2026-12-18"
-repository-code: "https://github.com/mikesupo/pinwheel-one-strict"
 keywords:
   - finite pinwheel covering
   - combinatorial scheduling
@@ -24,7 +22,6 @@ preferred-citation:
       given-names: Michael S.
       orcid: "https://orcid.org/0009-0002-7869-5183"
   year: 2026
-  doi: "10.5281/zenodo.25404397"
-  url: "https://doi.org/10.5281/zenodo.25404397"
-  version: "1.0"
+  version: "1.1"
+  doi: "10.5281/zenodo.25471237"
   notes: "S.A.I.L. preprint, Paper II. No external peer review."
